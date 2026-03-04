@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery</title>
+    <style>
+     header {
+    padding: 20px 40px;
+    background: linear-gradient(to bottom, black, transparent);
+    color: white;
+    display: flex;
+    align-items: center;
+}
+
+header > * {
+    flex: 1;
+}
+
+.brand {
+    text-align: left;
+    font-family: 'Brush Script MT', cursive;
+    margin: 0;
+    padding: 0;
+}
+
+.title {
+    text-align: center;
+}
+
+body {
+    margin: 0;
+    background-color: #555; /* Серый фон как на скрине */
+    color: white;
+    font-family: serif;
+}
+body::before {
+    content: "";
+    position: fixed;
+    top: -10px;     
+    left: -10px;
+    right: -10px;
+    bottom: -10px;
+    background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQbwe5LDIgs2qo35MN5C10UUkxKgmZ9MeZyEA&s'); 
+    background-size: cover;
+    background-position: center;
+    filter: blur(10px); 
+    z-index: -1;
+}
+main{
+    display:grid;
+    justify-content: center;
+    grid-template-columns: 300px 300px 300px;
+    gap:100px;
+    color:black;
+}
+ main img{
+    width: 300px;
+    height: 200px;
+}
+h2{
+    margin:0;
+}
+.side-menu {
+    position: fixed;
+    top: 0;
+    left: -320px;
+    width: 300px;
+    height: 100%;
+    background-color: white;
+    color: black;
+    z-index: 2000;
+    transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 5px 0 15px rgba(0,0,0,0.3);
+}
+
+.side-menu.active {
+    left: 0;
+}
+
+.side-menu ul {
+    list-style: none;
+    padding: 0;
+    text-align: center;
+}
+
+.side-menu ul li {
+    margin: 30px 0;
+}
+
+.side-menu ul li a {
+    text-decoration: none;
+    color: black;
+    font-size: 32px;
+    transition: opacity 0.2s;
+}
+
+.side-menu ul li a:hover {
+    opacity: 0.6;
+}
+
+.menu-footer {
+    position: absolute;
+    bottom: 40px;
+    font-family: 'Brush Script MT', cursive;
+    font-size: 24px;
+}
+.menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: none;
+    z-index: 1500;
+}
+.icon img {
+    filter: invert(1);
+}
+.menu-overlay.active { display: block; }
+footer{
+    position: absolute;
+    bottom: 0;
+    background: linear-gradient(to top, black, transparent);
+    width: 100%;
+    height: 250px;
+    margin: 0;
+    text-align: center;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-column h3 {
+    border-bottom: 2px solid #778899;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.footer-column p {
+    margin: 5px 0;
+    color: #ccc;
+}
+
+.social-icons {
+    display: flex;
+    gap: 15px;
+}
+
+.social-icon {
+    width: 40px;
+    height: 40px;
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+.social-icon:hover {
+    transform: scale(1.3);
+}
+
+.copyright {
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #555;
+    color: #888;
+    font-size: 14px;
+}
+    </style>
+</head>
+<body>
+    <div id="menuOverlay" class="menu-overlay"></div>
+    <div id="sideMenu" class="side-menu">
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="Gallery.html">Gallery</a></li>
+                <li><a href="Progress.html">Progress</a></li>
+                <li><a href="aboutMe.html">About me</a></li>
+            </ul>
+        </nav>
+        <div class="menu-footer">Paint from Russia</div>
+    </div>
+    <header>
+        <div class="icon" id="menuBtn" style="cursor:pointer">
+            <img src="https://cdn-icons-png.flaticon.com/128/14656/14656120.png" width="30" height="30px">
+        </div>
+        <h1 class="title" style="margin: 0;">Gallery</h1>
+        <div class="spacer"></div>
+    </header>
+    <main>
+        <div style="text-align:center">
+        <img src="https://losko.ru/wp-content/uploads/2019/11/ebd7ff7f9d8ddb7b9a8502168187.jpg" alt="">
+        <h2>The Persistence of Memory</h2>
+        <h2>Price:1000$</h2>
+        </div>
+        <div style="text-align:center">
+        <img src="https://cameralabs.org/media/lab16/post/12-16/04/37_tain_velikih_kartin_29.jpg" alt="">
+        <h2>Rodstvenniky</h2>
+        <h2>Price:1000$</h2>
+        </div>
+        <div style="text-align:center">
+        <img src="https://ananasposter.ru/image/catalog/poster/repr/90/4488.jpg" alt="">
+        <h2>Po Volnam</h2>
+        <h2>Price:1000$</h2>
+    </div>
+    <div style="text-align:center">
+        <img src="https://natashiriaeva.com/wp-content/uploads/2014/11/DSF6285.jpg" alt="">
+        <h2>Pandora</h2>
+        <h2>Price:1000$</h2>
+    </div>
+    <div style="text-align:center">
+        <img src="https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcS9xh166k0CegsuMYNBSEbsf8JbGcw2AH-EZStZ5fdlVgy2Nee2" alt="">
+        <h2>Korova</h2>
+        <h2>Price:1000$</h2>
+    </div>
+    <div style="text-align:center">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Surikov_Strelets_woman_hiding_her_face_1880.jpg/330px-Surikov_Strelets_woman_hiding_her_face_1880.jpg" alt="">
+        <h2>grustno</h2>
+        <h2>Price:1000$</h2>
+    </div>
+    </main>
+    <footer>
+        <div class="copyright">
+            <div class="footer-container">
+                <div class="footer-column">
+                    <h3>Контакты</h3>
+                    <p>г. Санкт-Петербург, 2 Муринский</p>
+                    <p>+7 (999) 123-45-67</p>
+                    <p>PaintfromRus@gmail.com</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Я в соцсетях</h3>
+                    <div class="social-icons">
+                        <a href="">
+                            <img src="https://cdn-icons-png.flaticon.com/512/145/145813.png" class="social-icon" alt="VK">
+                        </a>
+                        <a href="">
+                            <img src="https://cdn-icons-png.flaticon.com/512/2111/2111646.png" class="social-icon" alt="Telegram">
+                        </a>
+                        <a href="">
+                            <img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" class="social-icon" alt="YouTube">
+                        </a>
+                    </div>
+                </div>
+            </div>
+            © 2026 Paint from Russia
+        </div>
+    </footer>
+    <script src="JavaScrapupu.js"></script>
+</body>
+</html>
